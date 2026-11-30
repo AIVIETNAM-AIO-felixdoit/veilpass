@@ -45,7 +45,99 @@ VeilPass is a web app built on **Firebase AI Logic hybrid inference**. Gemini Na
 
 ## Architecture
 
-![One hybrid SDK, two different jobs](docs/architecture.jpg)
+VeilPass splits every request into a **strictly local stage** and a **hybrid stage**. Both stages use the same Firebase AI Logic SDK, but in different inference modes.
+
+```mermaid
+flowchart LR
+  subgraph DEVICE["🔒 User's device (Chrome tab)"]
+    direction TB
+    IN["Raw text<br/>(email, ticket, contract)"] --> RULES["Local rules<br/>emails · phones · cards · IBAN · IDs · URLs"]
+    RULES --> GUARD["Privacy guard<br/>Gemini Nano<br/>ONLY_ON_DEVICE"]
+    GUARD -- "entities as JSON<br/>(names · addresses · orgs)" --> REPLACE["Deterministic replace<br/>Linh Tran → [PERSON_1]"]
+    REPLACE <--> VAULT[("Vault<br/>token ↔ value<br/>in-memory only")]
+    REPLACE --> REVIEW["Human review<br/>edit · Veil selection · leak check"]
+    REVIEW --> ROUTER{"Router<br/>Auto / user choice"}
+    ROUTER -- "short text<br/>PREFER_ON_DEVICE" --> NANO["Gemini Nano<br/>task model"]
+    UNVEIL["Unveil<br/>[PERSON_1] → Linh Tran"] --> OUT["Final answer<br/>restored values highlighted"]
+    VAULT -.-> UNVEIL
+    NANO --> UNVEIL
+  end
+
+  subgraph CLOUD["☁️ Cloud (placeholders only)"]
+    direction TB
+    PROXY["Firebase AI Logic proxy<br/>+ App Check (enforced)"] --> GEM["Gemini API<br/>gemini-3.5-flash-lite"]
+  end
+
+  ROUTER -- "long text<br/>PREFER_IN_CLOUD" --> PROXY
+  GEM --> UNVEIL
+
+  classDef local fill:#0f2a1a,stroke:#3fb950,color:#e6edf3
+  classDef cloud fill:#0f1e33,stroke:#58a6ff,color:#e6edf3
+  class IN,RULES,GUARD,REPLACE,VAULT,REVIEW,ROUTER,NANO,UNVEIL,OUT local
+  class PROXY,GEM cloud
+```
+
+### One request, end to end
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant UI as VeilPass UI
+  participant R as Local rules
+  participant G as Gemini Nano (guard)<br/>ONLY_ON_DEVICE
+  participant V as Vault (memory)
+  participant T as Task model<br/>hybrid
+  participant C as Firebase AI Logic → Gemini
+
+  U->>UI: Paste text, click "Veil on-device"
+  UI->>R: Regex pass
+  R->>V: [EMAIL_1], [CARD_1], [PHONE_1] …
+  UI->>G: List names, addresses, orgs as JSON
+  G-->>UI: JSON entities, e.g. Linh Tran = PERSON
+  UI->>V: [PERSON_1], [ADDRESS_1], [ORG_1] …
+  UI-->>U: Veiled text for review (editable)
+  U->>UI: Pick task + routing, click "Send"
+  UI->>UI: Leak check, no vault value left in text
+  alt short text / Prefer on-device
+    UI->>T: veiled prompt (PREFER_ON_DEVICE)
+    T-->>UI: answer with placeholders · inferenceSource = on_device
+  else long text / Prefer cloud
+    UI->>C: veiled prompt + App Check token (PREFER_IN_CLOUD)
+    C-->>UI: answer with placeholders · inferenceSource = in_cloud
+  end
+  UI->>V: resolve placeholders
+  UI-->>U: Final answer with real values (highlighted) + badge + ledger
+```
+
+### What can leave the device
+
+| Data | Leaves the device? | Where it lives |
+|---|---|---|
+| Raw pasted text | **Never** | Textarea in the tab |
+| Real values (names, cards, phones…) | **Never** | In-memory vault, discarded on reload |
+| Entity detection (guard step) | **Never**: `ONLY_ON_DEVICE`, no cloud fallback | Gemini Nano in Chrome |
+| Veiled text with placeholders | Only if the task is routed to the cloud | Firebase AI Logic → Gemini |
+| Model answer | Comes back with placeholders only | Unveiled locally |
+
+### Inference modes
+
+| Step | SDK call | Mode | If Gemini Nano is unavailable |
+|---|---|---|---|
+| Veil (guard) | `guardModel.generateContent()` | `InferenceMode.ONLY_ON_DEVICE` | Falls back to **local rules only** (never cloud) and asks the user to review |
+| Task, short text | `taskModels.prefer_on_device` | `InferenceMode.PREFER_ON_DEVICE` | SDK falls back to cloud (text is already veiled) |
+| Task, long text | `taskModels.prefer_in_cloud` | `InferenceMode.PREFER_IN_CLOUD` | n/a |
+| Where did it run? | `response.inferenceSource` | `on_device` / `in_cloud` | Shown as a badge + counted in the ledger |
+
+### Code map
+
+| File | Responsibility |
+|---|---|
+| [`src/firebase.js`](src/firebase.js) | Firebase init, **App Check**, `getAI()` with `GoogleAIBackend`, the guard model and the two hybrid task models |
+| [`src/veil.js`](src/veil.js) | Local rules, Gemini Nano guard (JSON detection + timeout), deterministic replace, vault, `unveil()` |
+| [`src/main.js`](src/main.js) | 4-step UI, routing (Auto threshold 1,200 chars), leak check, `inferenceSource` badge, privacy ledger |
+
+<p align="center"><img src="docs/architecture.jpg" alt="One hybrid SDK, two different jobs" width="820"></p>
 
 ---
 
