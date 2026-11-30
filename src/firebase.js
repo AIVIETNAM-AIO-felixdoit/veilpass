@@ -74,7 +74,7 @@ export { InferenceMode };
 export async function onDeviceStatus() {
   try {
     if (!('LanguageModel' in self)) return 'unsupported';
-    return await self.LanguageModel.availability();
+    return await self.LanguageModel.availability(EN);
   } catch {
     return 'unsupported';
   }
