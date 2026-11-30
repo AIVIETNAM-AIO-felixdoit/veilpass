@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://veilpass-a51f3.web.app"><img src="https://img.shields.io/badge/Live_demo-veilpass--a51f3.web.app-e8541b?style=for-the-badge" alt="Live demo"></a>
   <a href="https://youtu.be/STsN9xofjxk"><img src="https://img.shields.io/badge/Demo_video-YouTube-cc0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video"></a>
+  <a href="https://devpost.com/software/veilpass"><img src="https://img.shields.io/badge/Devpost-%23BuildHybridAI-003E54?style=for-the-badge&logo=devpost&logoColor=white" alt="Devpost submission"></a>
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/Firebase_AI_Logic-hybrid_inference-FFCA28?logo=firebase&logoColor=black" alt="Firebase AI Logic">
@@ -30,7 +31,7 @@ VeilPass is a web app built on **Firebase AI Logic hybrid inference**. Gemini Na
 
 > **Try it:** https://veilpass-a51f3.web.app. Open it in desktop Chrome with Gemini Nano for the on-device path. No login needed.
 >
-> Submission for **#BuildHybridAI 2026**. Platform: **Web (Chrome)**.
+> Submission for **#BuildHybridAI 2026** ([Devpost project page](https://devpost.com/software/veilpass)). Platform: **Web (Chrome)**.
 
 ---
 
