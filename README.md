@@ -4,6 +4,8 @@
 
 VeilPass is a web app built on **Firebase AI Logic hybrid inference**. Gemini Nano runs **on-device** as a privacy guard: it replaces names, addresses, emails, phone numbers, card numbers and IDs with placeholders like `[PERSON_1]`. Only the veiled text is ever sent to an AI model. When the answer comes back, VeilPass puts the real values back **locally**.
 
+> **Live demo:** https://veilpass-a51f3.web.app (open in desktop Chrome with Gemini Nano for the on-device path)
+>
 > Submission for **#BuildHybridAI 2026**. Platform: **Web (Chrome)**.
 
 ---
