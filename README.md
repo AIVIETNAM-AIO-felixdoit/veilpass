@@ -6,6 +6,8 @@ VeilPass is a web app built on **Firebase AI Logic hybrid inference**. Gemini Na
 
 > **Live demo:** https://veilpass-a51f3.web.app (open in desktop Chrome with Gemini Nano for the on-device path)
 >
+> **Demo video:** https://youtu.be/STsN9xofjxk
+>
 > Submission for **#BuildHybridAI 2026**. Platform: **Web (Chrome)**.
 
 ---
