@@ -1,14 +1,50 @@
-# 🛡️ VeilPass
+<p align="center">
+  <img src="docs/cover.jpg" alt="VeilPass: Ask the AI. Keep the names." width="820">
+</p>
 
-**Use cloud AI on sensitive text, while the private data stays on your device.**
+<h1 align="center">VeilPass</h1>
+
+<p align="center">
+  <b>Use cloud AI on sensitive text, while the private data stays on your device.</b>
+</p>
+
+<p align="center">
+  <a href="https://veilpass-a51f3.web.app"><img src="https://img.shields.io/badge/Live_demo-veilpass--a51f3.web.app-e8541b?style=for-the-badge" alt="Live demo"></a>
+  <a href="https://youtu.be/STsN9xofjxk"><img src="https://img.shields.io/badge/Demo_video-YouTube-cc0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video"></a>
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Firebase_AI_Logic-hybrid_inference-FFCA28?logo=firebase&logoColor=black" alt="Firebase AI Logic">
+  <img src="https://img.shields.io/badge/Gemini_Nano-on--device-4285F4?logo=googlegemini&logoColor=white" alt="Gemini Nano">
+  <img src="https://img.shields.io/badge/App_Check-enforced-34A853" alt="App Check">
+  <img src="https://img.shields.io/badge/platform-Web_(Chrome)-1a73e8?logo=googlechrome&logoColor=white" alt="Web (Chrome)">
+  <img src="https://img.shields.io/badge/license-Apache_2.0-blue" alt="License">
+  <img src="https://img.shields.io/badge/%23BuildHybridAI-2026-141414" alt="#BuildHybridAI 2026">
+</p>
 
 VeilPass is a web app built on **Firebase AI Logic hybrid inference**. Gemini Nano runs **on-device** as a privacy guard: it replaces names, addresses, emails, phone numbers, card numbers and IDs with placeholders like `[PERSON_1]`. Only the veiled text is ever sent to an AI model. When the answer comes back, VeilPass puts the real values back **locally**.
 
-> **Live demo:** https://veilpass-a51f3.web.app (open in desktop Chrome with Gemini Nano for the on-device path)
->
-> **Demo video:** https://youtu.be/STsN9xofjxk
+<p align="center">
+  <img src="docs/demo.gif" alt="Cloud run: the model only sees placeholders, real values are restored locally" width="820">
+  <br><sub>A cloud run in real time: Gemini answers about <code>[PERSON_2]</code> and <code>[CARD_1]</code>, and VeilPass restores the real values in the browser.</sub>
+</p>
+
+> **Try it:** https://veilpass-a51f3.web.app. Open it in desktop Chrome with Gemini Nano for the on-device path. No login needed.
 >
 > Submission for **#BuildHybridAI 2026**. Platform: **Web (Chrome)**.
+
+---
+
+## Screenshots
+
+| 1 · Veiled on-device by Gemini Nano | 2 · Reply written on-device, unveiled locally |
+|---|---|
+| ![Veiled by Gemini Nano](docs/screen1.jpg) | ![Ran on-device](docs/screen2.jpg) |
+| **3 · Cloud run: the model only saw placeholders** | **4 · Privacy ledger: 0 real identifiers sent** |
+| ![Ran in cloud](docs/screen3.jpg) | ![Privacy ledger](docs/screen4.jpg) |
+
+## Architecture
+
+![One hybrid SDK, two different jobs](docs/architecture.jpg)
 
 ---
 
