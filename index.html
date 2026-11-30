@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VeilPass: use cloud AI without leaking private data</title>
+  <meta name="description" content="Gemini Nano redacts personal data on your device, the cloud only ever sees placeholders, and the real values are restored locally. Built with Firebase AI Logic hybrid inference." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">🛡️</span>
+      <div>
+        <h1>VeilPass</h1>
+        <p class="tag">Use cloud AI on sensitive text. Private data stays on your device.</p>
+      </div>
+    </div>
+    <div class="status" id="status">
+      <span class="dot"></span><span id="statusText">Checking on-device model…</span>
+    </div>
+  </header>
+
+  <ol class="steps" aria-label="How it works">
+    <li class="active" data-step="1"><b>1</b> Paste</li>
+    <li data-step="2"><b>2</b> Veil on-device</li>
+    <li data-step="3"><b>3</b> Review &amp; send</li>
+    <li data-step="4"><b>4</b> Unveil locally</li>
+  </ol>
+
+  <main class="grid">
+    <!-- Step 1 -->
+    <section class="card" id="card-input">
+      <div class="card-head">
+        <h2>1 · Your original text</h2>
+        <span class="chip local">🔒 Never leaves this device</span>
+      </div>
+      <textarea id="input" spellcheck="false" placeholder="Paste an email, ticket, contract clause, HR note… anything with personal data."></textarea>
+      <div class="row">
+        <button class="ghost" id="sample">Load sample</button>
+        <span class="spacer"></span>
+        <button class="primary" id="veilBtn">Veil on-device →</button>
+      </div>
+    </section>
+
+    <!-- Step 2/3 -->
+    <section class="card" id="card-veiled">
+      <div class="card-head">
+        <h2>2 · What the AI will see</h2>
+        <span class="chip" id="guardChip">waiting</span>
+      </div>
+      <div id="guardNote" class="note hidden"></div>
+      <textarea id="veiled" spellcheck="false" placeholder="Redacted text appears here. You can edit it before anything is sent."></textarea>
+      <div class="row">
+        <button class="ghost" id="veilSel" title="Select text above, then click">Veil selection</button>
+        <span class="spacer"></span>
+      </div>
+      <details class="vault" id="vaultBox">
+        <summary>🔐 Local vault <span id="vaultCount">(0)</span></summary>
+        <table id="vaultTable"><tbody></tbody></table>
+      </details>
+    </section>
+
+    <!-- Task -->
+    <section class="card" id="card-task">
+      <div class="card-head">
+        <h2>3 · Ask the AI</h2>
+      </div>
+      <div class="tasks" id="tasks">
+        <button data-task="summarize" class="task on">Summarize</button>
+        <button data-task="reply" class="task">Draft a reply</button>
+        <button data-task="actions" class="task">Action items</button>
+        <button data-task="translate" class="task">Translate to English</button>
+        <button data-task="custom" class="task">Custom…</button>
+      </div>
+      <input id="customPrompt" class="hidden" placeholder="e.g. Rewrite this more politely" />
+      <label class="route">
+        Routing
+        <select id="route">
+          <option value="auto">Auto: on-device for short, cloud for long</option>
+          <option value="prefer_on_device">Prefer on-device (Gemini Nano)</option>
+          <option value="prefer_in_cloud">Prefer cloud (Gemini)</option>
+        </select>
+      </label>
+      <div class="row">
+        <span class="hint" id="routeHint"></span>
+        <span class="spacer"></span>
+        <button class="primary" id="runBtn" disabled>Send veiled text →</button>
+      </div>
+    </section>
+
+    <!-- Step 4 -->
+    <section class="card" id="card-output">
+      <div class="card-head">
+        <h2>4 · Result, unveiled locally</h2>
+        <span class="chip" id="sourceChip">no run yet</span>
+      </div>
+      <div id="output" class="output empty">The AI's answer appears here with the real names and numbers restored on your device.</div>
+      <details class="raw">
+        <summary>Show exactly what the model returned (placeholders only)</summary>
+        <pre id="rawOutput"></pre>
+      </details>
+      <div class="row">
+        <span class="spacer"></span>
+        <button class="ghost" id="copyBtn" disabled>Copy result</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="ledger card">
+    <div class="card-head"><h2>Privacy ledger <small>(this session)</small></h2></div>
+    <div class="stats">
+      <div><b id="stVeiled">0</b><span>identifiers veiled</span></div>
+      <div><b id="stDevice">0</b><span>runs on-device</span></div>
+      <div><b id="stCloud">0</b><span>runs in cloud</span></div>
+      <div><b id="stLeaked">0</b><span>real identifiers sent to cloud</span></div>
+    </div>
+  </section>
+
+  <footer>
+    Built with <b>Firebase AI Logic</b> hybrid inference · Gemini Nano on-device + Gemini in the cloud · App Check protected · Apache-2.0
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
